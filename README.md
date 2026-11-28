@@ -1,4 +1,4 @@
-# finpilot-prospects
+# finpilot
 
 A small, repeatable model for finding the institutional allocators that need Finpilot (finpilot.ai) most. Built by Siddhant Tiwary as part of an open application. Open for the Finpilot team to read.
 
