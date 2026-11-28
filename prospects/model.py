@@ -56,9 +56,14 @@ def score(c):
     s = pts_load(managers_per_staff(c)) + pts_private(c.get("private_markets_pct"))
     s += pts_aum(c.get("aum_usd_b")) + pts_staff(c.get("investment_staff"))
     s += 5 if c.get("segment") in CORE_SEGMENTS else 2
-    s += min(10, max([SIGNALS.get(x, 0) for x in c.get("signals", [])] or [0]))
+    s += min(10, max([SIGNALS.get(sig_type(x), 0) for x in c.get("signals", [])] or [0]))
     s += 5 if c.get("warm_path") else 0
     return s   # max 95 (load 30, private 20, aum 15, staff 10, segment 5, signal 10, warm 5)
+
+
+def sig_type(x):
+    """Signals may be plain strings or {"type": ..., "source": ...} objects."""
+    return x.get("type", "") if isinstance(x, dict) else x
 
 
 def tier(p):
@@ -68,7 +73,7 @@ def tier(p):
 def disqualify(c, excl):
     n = c.get("institution", "").lower()
     for g, names in excl.items():
-        if any(x.lower() == n or x.lower() in n for x in names):
+        if any(x.lower() == n for x in names):   # exact names only: "Children's Health" must not match "Children's Healthcare of Atlanta"
             return f"excluded: {g}"
     if not c.get("sources"):
         return "no source"
