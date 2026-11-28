@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page { size: letter landscape; margin: 0.3in; }
+body { font-family: -apple-system, Helvetica, Arial, sans-serif; color:#14161A; font-size:6.4pt; margin:0; }
+.pg1 { page-break-after: always; font-size:8.6pt; line-height:1.35; }
+.pg1 h1 { font-size:20pt; margin:0 0 4px; letter-spacing:-.01em; }
+.kicker { font-size:8pt; color:#666; margin:0 0 12px; }
+.test { font-size:11.5pt; margin:0 0 14px; color:#333; } .test b { color:#14161A; }
+.cols { display:flex; gap:18px; } .col { flex:1; }
+h2 { font-size:9pt; text-transform:uppercase; letter-spacing:.06em; color:#555; border-bottom:1.2px solid #14161A; padding-bottom:2px; margin:0 0 6px; }
+.why p { margin:0 0 7px; } .why b { display:block; }
+.score td { padding:2px 4px; font-size:8.2pt; border-bottom:0.5px solid #ddd; } .score td.p { text-align:right; font-weight:700; width:34px; }
+.funnel { display:flex; gap:6px; margin:4px 0 10px; } .funnel div { flex:1; background:#EEF1F4; padding:6px; text-align:center; font-size:7.6pt; color:#444; } .funnel b { display:block; font-size:13pt; color:#14161A; }
+.week p { margin:0 0 5px; }
+h1.l { font-size:12.5pt; margin:0 0 2px; } .sub { font-size:7.8pt; color:#444; margin:0 0 4px; }
+table.list { width:100%; border-collapse:collapse; table-layout:fixed; }
+.list th { text-align:left; font-size:6.6pt; text-transform:uppercase; letter-spacing:.04em; color:#555; border-bottom:1.2px solid #14161A; padding:2px 4px; }
+.list td { vertical-align:top; padding:1.4px 4px; border-bottom:0.5px solid #ddd; line-height:1.15; }
+tr.g td { background:#EEF1F4; font-weight:700; font-size:7.2pt; padding:2.5px 4px; border-bottom:none; }
+.n { color:#888; } .m { color:#555; } .q { font-style:italic; } .s, .k { text-align:center; } .s { font-weight:700; }
+.foot { margin-top:4px; font-size:6.6pt; color:#444; }
+</style></head><body>
+<div class="pg1">
+<h1>Paperwork scales with managers. Investment teams don't.</h1>
+<p class="kicker">Siddhant Tiwary · siddhanttiwary.com · Open application to Finpilot: Allocator GTM Associate (Endowments, Foundations &amp; Pensions) · Nov 2026</p>
+<p class="test">So the question that finds Finpilot's next customers: <b>how many outside managers does each investment staffer oversee?</b></p>
+<div class="cols">
+<div class="col why"><h2>Why that test works</h2>
+<p><b>1. Private markets multiply documents.</b>Every PE, VC, private credit or real-asset fund sends capital calls, distributions, quarterly letters and K-1s for 10+ years. More private funds means more paper per dollar.</p>
+<p><b>2. The work isn't optional.</b>Reconciling to the administrator, monitoring managers and building IC and board books are fiduciary and audit requirements. It's a must-have budget line, not a nice-to-have.</p>
+<p><b>3. The pain peaks in the middle.</b>$1–30B institutions run hundreds of funds with a handful of people. Mega funds build in-house; small ones hand everything to an OCIO. Finpilot's own customers (children's hospitals, a state pension, TIFF) sit right here.</p>
+<p><b>4. It's measurable.</b>Pension annual reports list every manager and the staff; endowment reports and Form 990s give allocation and team size. So the list is built from filings, not guesses.</p>
+</div>
+<div class="col"><h2>The scoring model (out of 100)</h2>
+<table class="score">
+<tr><td>Outside managers per investment staffer (15+ = full)</td><td class="p">30</td></tr>
+<tr><td>Share of assets in private markets (35%+ = full)</td><td class="p">20</td></tr>
+<tr><td>Assets in the $1–30B sweet spot</td><td class="p">15</td></tr>
+<tr><td>Lean team (12 or fewer investment staff)</td><td class="p">10</td></tr>
+<tr><td>Why now: new CIO, RFP or consultant search, tech on the IC agenda</td><td class="p">10</td></tr>
+<tr><td>Segment Finpilot already sells to</td><td class="p">5</td></tr>
+<tr><td>Warm path</td><td class="p">5</td></tr>
+</table>
+<p style="font-size:7.6pt;color:#555;margin:4px 0 10px">Excluded: Finpilot's named customers and mega funds that build in-house.</p>
+<h2>How I found them</h2>
+<div class="funnel"><div><b>{{VERIFIED}}</b>institutions checked against filings</div><div><b>{{N}}</b>best fits, next page</div><div><b>{{MED}}</b>median managers per staffer in the top {{N}}</div></div>
+</div>
+<div class="col week"><h2>What I'd do in week one</h2>
+<p><b>Mon–Tue:</b> send the {{TOPA}} tier-A notes, each quoting that institution's own manager and staff count from its latest filing.</p>
+<p><b>Wed:</b> pull the most recent IC meeting books for the top 10 and flag where staff time goes (capital calls, manager letters, board decks).</p>
+<p><b>Thu:</b> map which consultants (Callan, Meketa, NEPC, Verus…) advise the top 25, since they shape what tools committees approve.</p>
+<p><b>Fri:</b> re-score with replies and write up which segment converts fastest.</p>
+<p style="margin-top:10px;color:#444">Model, data and sources: github.com/siddhanttiwary25-eng/finpilot-prospects. Rerunning it on new filings takes one command.</p>
+</div>
+</div>
+</div>
+<h1 class="l">{{N}} allocators drowning in manager paperwork</h1>
+<p class="sub">Ranked by the model on page 1. Numbers from each institution's most recent annual report, ACFR or Form 990 (sources in the repo). "Managers / staff" counts outside managers or funds against investment professionals.</p>
+<table class="list"><colgroup><col style="width:2.3%"><col style="width:14%"><col style="width:17%"><col style="width:8.5%"><col style="width:6%"><col style="width:47.5%"><col style="width:4.7%"></colgroup>
+<tr><th>#</th><th>Person</th><th>Institution · assets</th><th>Managers / staff</th><th>Private mkts</th><th>First note I'd send</th><th>Fit</th></tr>
+{{ROWS}}
+</table>
+<p class="foot">A = 70+, B = 50–69. Where a filing counts funds rather than managers, the repo notes it. Nothing here has been sent to anyone.</p>
+</body></html>
